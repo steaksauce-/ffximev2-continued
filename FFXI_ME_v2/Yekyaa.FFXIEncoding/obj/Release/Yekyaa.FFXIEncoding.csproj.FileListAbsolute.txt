@@ -1,0 +1,9 @@
+C:\Users\funpr\Desktop\XIMacroUtility\ffximev2-master\FFXI_ME_v2\Yekyaa.FFXIEncoding\bin\Release\Yekyaa.FFXIEncoding.dll
+C:\Users\funpr\Desktop\XIMacroUtility\ffximev2-master\FFXI_ME_v2\Yekyaa.FFXIEncoding\bin\Release\Yekyaa.FFXIEncoding.pdb
+C:\Users\funpr\Desktop\XIMacroUtility\ffximev2-master\FFXI_ME_v2\Yekyaa.FFXIEncoding\obj\Release\Yekyaa.FFXIEncoding.csproj.AssemblyReference.cache
+C:\Users\funpr\Desktop\XIMacroUtility\ffximev2-master\FFXI_ME_v2\Yekyaa.FFXIEncoding\obj\Release\Yekyaa.FFXIEncoding.SplashScreen.resources
+C:\Users\funpr\Desktop\XIMacroUtility\ffximev2-master\FFXI_ME_v2\Yekyaa.FFXIEncoding\obj\Release\Yekyaa.FFXIEncoding.FFXIEncodingResources.resources
+C:\Users\funpr\Desktop\XIMacroUtility\ffximev2-master\FFXI_ME_v2\Yekyaa.FFXIEncoding\obj\Release\Yekyaa.FFXIEncoding.csproj.GenerateResource.cache
+C:\Users\funpr\Desktop\XIMacroUtility\ffximev2-master\FFXI_ME_v2\Yekyaa.FFXIEncoding\obj\Release\Yekyaa.FFXIEncoding.csproj.CoreCompileInputs.cache
+C:\Users\funpr\Desktop\XIMacroUtility\ffximev2-master\FFXI_ME_v2\Yekyaa.FFXIEncoding\obj\Release\Yekyaa.FFXIEncoding.dll
+C:\Users\funpr\Desktop\XIMacroUtility\ffximev2-master\FFXI_ME_v2\Yekyaa.FFXIEncoding\obj\Release\Yekyaa.FFXIEncoding.pdb
