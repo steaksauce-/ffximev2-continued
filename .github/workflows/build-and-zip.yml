@@ -7,6 +7,12 @@ on:
     branches: [main, master]
   workflow_dispatch:
 
+env:
+  RELEASE_VERSION: "2.2026.1.0"
+
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: windows-latest
@@ -61,3 +67,14 @@ jobs:
         with:
           name: FFXI_ME_v2
           path: ${{ github.workspace }}/FFXI_ME_v2-*.zip
+
+      - name: Create GitHub Release (main only)
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ env.RELEASE_VERSION }}-${{ github.run_number }}
+          name: "FFXI ME v2 — ${{ env.RELEASE_VERSION }} (build ${{ github.run_number }})"
+          draft: false
+          prerelease: false
+          generate_release_notes: true
+          files: FFXI_ME_v2-${{ github.run_number }}.zip
