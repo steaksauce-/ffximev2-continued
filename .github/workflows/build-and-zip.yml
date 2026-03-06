@@ -1,0 +1,63 @@
+name: Build and package
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Restore signing keys (optional)
+        env:
+          SNK_FFXI_ME: ${{ secrets.SNK_FFXI_ME }}
+          SNK_FFXI_ENCODING: ${{ secrets.SNK_FFXI_ENCODING }}
+        run: |
+          if ($env:SNK_FFXI_ME) {
+            [IO.File]::WriteAllBytes("$env:GITHUB_WORKSPACE\FFXI_ME_v2\FFXI_ME\yekyaa.pfx.snk", [Convert]::FromBase64String($env:SNK_FFXI_ME))
+            Write-Host "Restored yekyaa.pfx.snk"
+          }
+          if ($env:SNK_FFXI_ENCODING) {
+            [IO.File]::WriteAllBytes("$env:GITHUB_WORKSPACE\FFXI_ME_v2\Yekyaa.FFXIEncoding\yekyaa_ffxi_me.snk", [Convert]::FromBase64String($env:SNK_FFXI_ENCODING))
+            Write-Host "Restored yekyaa_ffxi_me.snk"
+          }
+          if (-not $env:SNK_FFXI_ME -or -not $env:SNK_FFXI_ENCODING) {
+            Write-Host "One or both signing keys missing; build will use SignAssembly=false"
+          }
+
+      - name: Build solution
+        run: |
+          $keyMe = Test-Path "FFXI_ME_v2\FFXI_ME\yekyaa.pfx.snk"
+          $keyEnc = Test-Path "FFXI_ME_v2\Yekyaa.FFXIEncoding\yekyaa_ffxi_me.snk"
+          if ($keyMe -and $keyEnc) {
+            Write-Host "Building with assembly signing"
+            msbuild FFXI_ME_v2\FFXI_ME_v2.sln /p:Configuration=Release "/p:Platform=Any CPU"
+          } else {
+            Write-Host "Building without assembly signing"
+            msbuild FFXI_ME_v2\FFXI_ME_v2.sln /p:Configuration=Release "/p:Platform=Any CPU" /p:SignAssembly=false
+          }
+        working-directory: ${{ github.workspace }}
+
+      - name: Create zip
+        run: |
+          $releaseDir = "FFXI_ME_v2\FFXI_ME\bin\Release"
+          $zipName = "FFXI_ME_v2-${{ github.run_number }}.zip"
+          Compress-Archive -Path "$releaseDir\*" -DestinationPath $zipName
+          Write-Host "Created $zipName"
+        working-directory: ${{ github.workspace }}
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: FFXI_ME_v2
+          path: ${{ github.workspace }}/FFXI_ME_v2-*.zip
