@@ -1,4 +1,4 @@
-﻿namespace FFXI_ME_v2
+namespace FFXI_ME_v2
 {
     partial class CreditsDialog
     {
@@ -44,13 +44,13 @@
             this.listBox1.FormattingEnabled = true;
             this.listBox1.Items.AddRange(new object[] {
             "Thanks Go Out To...",
+            "Current maintainer (fork)",
             "Windower.net",
             "FAServers.net",
             "DarkMystics Linkshell",
             "Woufi (IRC)",
             "Pebbles (POLUtils)",
             "William Archbell",
-            "",
             "ShadowLord Fight Link",
             "Report Bugs"});
             this.listBox1.Location = new System.Drawing.Point(13, 13);

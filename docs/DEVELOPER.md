@@ -1,6 +1,6 @@
 # FFXI ME! v2 — Developer Documentation
 
-This document describes the architecture, file formats, and key components of the FFXI ME! v2 codebase for maintainers and contributors.
+This document describes the architecture, file formats, and key components of the FFXI ME! v2 codebase for maintainers and contributors. The project is a fork maintained by **Shyko (Odin)** / **steaksauce** (2025+); original by Yekyaa (Chris Baggett), 2005–2014.
 
 ---
 

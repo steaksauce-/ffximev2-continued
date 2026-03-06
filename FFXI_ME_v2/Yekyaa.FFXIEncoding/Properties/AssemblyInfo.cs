@@ -1,4 +1,4 @@
-﻿using System.Reflection;
+using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Resources;
@@ -9,9 +9,9 @@ using System.Resources;
 [assembly: AssemblyTitle("Yekyaa's FFXIEncoding")]
 [assembly: AssemblyDescription("FFXI Encoding with Splash Screen for use with FFXI ME! v2")]
 [assembly: AssemblyConfiguration("")]
-[assembly: AssemblyCompany("Baggett Enterprises, Inc.")]
+[assembly: AssemblyCompany("Original: Baggett Enterprises, Inc. Fork maintained by Shyko (Odin) / steaksauce")]
 [assembly: AssemblyProduct("FFXI Encoding DLL")]
-[assembly: AssemblyCopyright("Copyright © Chris Baggett 2007-2014")]
+[assembly: AssemblyCopyright("Copyright © Chris Baggett 2007-2014. This fork © Shyko (Odin) / steaksauce 2025.")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]
 
@@ -33,6 +33,6 @@ using System.Resources;
 // You can specify all the values or you can default the Build and Revision Numbers 
 // by using the '*' as shown below:
 // [assembly: AssemblyVersion("1.0.*")]
-[assembly: AssemblyVersion("2.2014.1.9")]
-[assembly: AssemblyFileVersion("2.2014.1.9")]
+[assembly: AssemblyVersion("2.2026.1.0")]
+[assembly: AssemblyFileVersion("2.2026.1.0")]
 [assembly: NeutralResourcesLanguageAttribute("en")]

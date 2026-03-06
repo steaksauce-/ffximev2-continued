@@ -1,9 +1,18 @@
 # FFXI ME! v2 (FFXI Macro Editor)
 
+## Honest note from the maintainer
+
+Yo, it's me, Shyko from Odin. I started my Finaly Fantasy XI Journey in November 2025. Suffice to say, I love it enough to find and maintain this project. I am a tech worker, but desktop applications and C# are not my forte. Fortunately, I know enough to not break such a great utility. I don't want to change too much of Yekyaa's work, as the tool is pretty natural to use. That said, I _might_ take some PRs or feature requests. If you use AI tools for this code base, at least keep it in small incremental fixes/feature updates so I don't burn out reviewing code. 
+
+Features I have not tested are TAB-completion for auto-translate phrases. Feature #1 was a macro set copy/paste feature so that I could easily "move" a macro set that I did not like the position of.
+
+As of 3/25/2026, this project compiles with [Microsoft Visual Studio 2026 Community Edition](https://visualstudio.microsoft.com/vs/community/).
+
 **Yekyaa's FFXI ME!** is an offline macro editor for *FINAL FANTASY XI* (FFXI). It edits the game's binary macro files (e.g. `mcr1.dat`, `mcr2.dat`) with a graphical UI, TAB-completion for Auto-Translate phrases, and support for FFXI’s in-game character encoding (including Japanese).
 
 - **Original author:** Yekyaa (Chris Baggett), 2005–2014  
-- **Status:** Previously abandoned (last update 2014); this repository continues maintenance and compatibility fixes.
+- **Current maintainer:** Shyko (Odin) / steaksauce — forking and maintaining the project since 2025.  
+- **Status:** Previously abandoned (last update 2014); project compiled and worked with some errors; this fork continues maintenance, compatibility fixes, and feature updates (Starting with Macro Set Copy/Paste!).
 
 ---
 
@@ -11,6 +20,7 @@
 
 - Edit macro sets (Ctrl-1 through Alt-0) for characters and macro books
 - Insert **Auto-Translate** phrases with TAB-completion (items, spells, abilities, areas, jobs, key items, etc.)
+  Auto-Translate is accessed by right-clicking the line, and selecting "Auto-Translate Menu".
 - **FFXI character encoding**: view/edit text in the game’s encoding; Japanese and other supported languages
 - Tree view of characters → books → macro files
 - Open by folder or by file; supports the standard FFXI USER directory layout
@@ -108,6 +118,7 @@ The projects reference strong-name key files (`yekyaa.pfx.snk`, `yekyaa_ffxi_me.
 
 ## License and credits
 
-- **Copyright:** Chris Baggett (Yekyaa), 2005–2014.  
+- **License:** This project is licensed under the **GNU General Public License v3.0**. See [LICENSE](LICENSE) for the full text.
+- **Copyright:** Chris Baggett (Yekyaa), 2005–2014. This fork maintained by Shyko (Odin) / steaksauce.  
 - **Trademarks:** FINAL FANTASY XI and PlayOnline are trademarks of Square Enix. This project is not affiliated with Square Enix.  
-- This repository maintains and extends the original codebase (e.g. compatibility with current DAT formats and runtime fixes).
+- This fork maintains and extends the original codebase (e.g. compatibility with current DAT formats and runtime fixes).

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -44,32 +44,32 @@ namespace FFXI_ME_v2
                     this.informationLabel.Text = "Many people were involved with the creation of this program, although I was the creator of the program.  Without the help of some of the people listed here, I probably would never have come this far...";
                     break;
                 case 1:
+                    this.linkLabel.Text = "";
+                    this.informationLabel.Text = "This fork is maintained by Shyko (Odin) — online as steaksauce — who picked up the project in 2025 to keep it running. Original by Yekyaa (Chris Baggett), 2005–2014.";
+                    break;
+                case 2:
                     this.linkLabel.Text = "http://www.windower.net/";
                     this.informationLabel.Text = "For being the main location to get my program since forever now! Thanks, guys!";
                     break;
-                case 2:
+                case 3:
                     this.linkLabel.Text = "http://www.faservers.net/";
                     this.informationLabel.Text = "For giving hosting space through my second attempt! It's GREATLY appreciated!";
                     break;
-                case 3:
+                case 4:
                     this.linkLabel.Text = "http://www.darkmystics.com/";
                     this.informationLabel.Text = "For originally giving me hosting space for the program while I was working on it.";
                     break;
-                case 4:
+                case 5:
                     this.linkLabel.Text = "http://irc.windower.net/client/";
                     this.informationLabel.Text = "For working tirelessly on a mapping of a large majority of the supported FFXI characters to UTF-16, without which I probably still wouldn't be able to support some basic French, German, or Japanese characters.";
                     break;
-                case 5:
+                case 6:
                     this.linkLabel.Text = "http://polutils.7.forumer.com/";
                     this.informationLabel.Text = "For providing the item, key item, and auto translate phrase information necessary to make my program fully complete!  Without you, I'd be lost!";
                     break;
-                case 6:
+                case 7:
                     this.linkLabel.Text = "http://ffxi.archbell.com/";
                     this.informationLabel.Text = "For sharing the original Macro File format with me, so that I could get started on the original console version a LOOOONG time ago!\r\n\r\nPS -- Yes, the link forwards to www.windower.net, I don't know if he can be reached there anymore or not.";
-                    break;
-                case 7:
-                    this.linkLabel.Text = "";
-                    this.informationLabel.Text = "";
                     break;
                 case 8:
                     this.linkLabel.Text = "http://www.youtube.com/watch?v=XkKEGW2P3ZI";

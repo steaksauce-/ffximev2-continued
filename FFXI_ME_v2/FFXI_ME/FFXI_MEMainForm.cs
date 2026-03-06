@@ -91,6 +91,11 @@ namespace FFXI_ME_v2
         CMacro clipboard_macro = null;
 
         /// <summary>
+        /// Stores a copy of a macro set for Copy/Paste Macro Set functions.
+        /// </summary>
+        CMacroFile clipboard_macrofile = null;
+
+        /// <summary>
         /// TabTextBox (a derivation on TextBox) reference to the TextBox in which the TAB key was pressed.
         /// </summary>
         private TabTextBox caller = null;
@@ -4063,32 +4068,43 @@ namespace FFXI_ME_v2
                 {
                     #region MacroFile or Ctrl/Alt Macro Right-Clicked
                     // MacroFile || Ctrl/Alt Macro Node selected
-                    Array.Resize(ref tsmi, 7);
+                    Array.Resize(ref tsmi, 10);
                     tsmi[0] = new ToolStripLabel("Macro Set Menu");
                     Font f = new Font(tsmi[0].Font, FontStyle.Bold);
                     tsmi[0].Font = f;
 
                     tsmi[1] = new ToolStripSeparator();
 
-                    tsmi[2] = new ToolStripMenuItem("Delete File '" + cmf.thisNode.Text.TrimEnd('*') + "'", Resources.DeleteHS, DynamicMenu_Click);
+                    tsmi[2] = new ToolStripMenuItem("Copy Macro Set", Resources.CopyHS, DynamicMenu_Click);
                     tsmi[2].Tag = cmf as Object;
-                    tsmi[2].Enabled = true;
-                    tsmi[2].Name = "Delete_File";
-                    tsmi[2].Visible = true;
+                    tsmi[2].Name = "Copy_MacroSet";
 
-                    tsmi[3] = new ToolStripMenuItem("Clear File '" + cmf.thisNode.Text.TrimEnd('*') + "'", Resources.NewMacro, DynamicMenu_Click);
+                    tsmi[3] = new ToolStripMenuItem("Paste Macro Set", pasteToolStripMenuItem.Image, DynamicMenu_Click);
                     tsmi[3].Tag = cmf as Object;
-                    tsmi[3].Name = "Clear_File";
-                    tsmi[3].Visible = true;
+                    tsmi[3].Name = "Paste_MacroSet";
+                    tsmi[3].Enabled = (clipboard_macrofile != null);
 
                     tsmi[4] = new ToolStripSeparator();
-                    tsmi[4].Visible = true;
 
-                    tsmi[5] = new ToolStripMenuItem("Save '" + cmf.thisNode.Text.TrimEnd('*') + "'", Resources.saveHS, SaveThistoolStripMenuItem_Click);
-                    tsmi[5].Tag = e.Node as Object;
+                    tsmi[5] = new ToolStripMenuItem("Delete File '" + cmf.thisNode.Text.TrimEnd('*') + "'", Resources.DeleteHS, DynamicMenu_Click);
+                    tsmi[5].Tag = cmf as Object;
+                    tsmi[5].Enabled = true;
+                    tsmi[5].Name = "Delete_File";
+                    tsmi[5].Visible = true;
 
-                    tsmi[6] = new ToolStripMenuItem("Reload '" + cmf.thisNode.Text.TrimEnd('*') + "'", Resources.ReloadMacro, ReloadThisToCurrentToolStripMenuItem_Click);
-                    tsmi[6].Tag = e.Node as Object;
+                    tsmi[6] = new ToolStripMenuItem("Clear File '" + cmf.thisNode.Text.TrimEnd('*') + "'", Resources.NewMacro, DynamicMenu_Click);
+                    tsmi[6].Tag = cmf as Object;
+                    tsmi[6].Name = "Clear_File";
+                    tsmi[6].Visible = true;
+
+                    tsmi[7] = new ToolStripSeparator();
+                    tsmi[7].Visible = true;
+
+                    tsmi[8] = new ToolStripMenuItem("Save '" + cmf.thisNode.Text.TrimEnd('*') + "'", Resources.saveHS, SaveThistoolStripMenuItem_Click);
+                    tsmi[8].Tag = e.Node as Object;
+
+                    tsmi[9] = new ToolStripMenuItem("Reload '" + cmf.thisNode.Text.TrimEnd('*') + "'", Resources.ReloadMacro, ReloadThisToCurrentToolStripMenuItem_Click);
+                    tsmi[9].Tag = e.Node as Object;
                     #endregion
                 }
                 else if (((tI.Type == "char") || (tI.Type == "main")) && (e.Node.Level == 0))// && (e.Node == this.treeView.Nodes[0])) //Main Folder
@@ -6961,6 +6977,40 @@ namespace FFXI_ME_v2
                 {
                     this.treeView.BeginUpdate();
                     cmf.Clear();
+                    ChangeButtonNames();
+                    FillForm();
+                    this.treeView.EndUpdate();
+                }
+                #endregion
+            }
+            else if (mi.Name == "Copy_MacroSet")
+            {
+                #region Copy Macro Set
+                CMacroFile cmf = mi.Tag as CMacroFile;
+                if (cmf != null)
+                {
+                    if (clipboard_macrofile == null)
+                        clipboard_macrofile = new CMacroFile(this.ATPhraseLoader);
+                    clipboard_macrofile.CopyFrom(cmf);
+                }
+                #endregion
+            }
+            else if (mi.Name == "Paste_MacroSet")
+            {
+                #region Paste Macro Set
+                CMacroFile cmf = mi.Tag as CMacroFile;
+                if (cmf != null && clipboard_macrofile != null)
+                {
+                    this.treeView.BeginUpdate();
+                    cmf.CopyFrom(clipboard_macrofile);
+                    if (cmf.Macros != null)
+                    {
+                        for (int i = 0; i < cmf.Macros.Length; i++)
+                        {
+                            if (cmf.Macros[i] != null && cmf.Macros[i].thisNode != null)
+                                cmf.Macros[i].thisNode.Text = cmf.Macros[i].DisplayName();
+                        }
+                    }
                     ChangeButtonNames();
                     FillForm();
                     this.treeView.EndUpdate();

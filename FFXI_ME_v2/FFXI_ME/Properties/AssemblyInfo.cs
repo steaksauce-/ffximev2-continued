@@ -1,4 +1,4 @@
-﻿using System.Reflection;
+using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Resources;
@@ -9,9 +9,9 @@ using System.Resources;
 [assembly: AssemblyTitle("Yekyaa's FFXI ME! v2")]
 [assembly: AssemblyDescription("Offline Macro Editor for FFXI Online created by Yekyaa of Pandemonium.  This Macro Editor includes the ability to perform TAB-Completion similar to FFXI for phrase searching.  Insertion of Japanese Characters is supported.  This product requires you install East-Asian Language Support.")]
 [assembly: AssemblyConfiguration("")]
-[assembly: AssemblyCompany("Created by Yekyaa Of Pandemonium... err Asura")]
+[assembly: AssemblyCompany("Original: Yekyaa (Pandemonium/Asura). Fork maintained by Shyko (Odin) / steaksauce")]
 [assembly: AssemblyProduct("Yekyaa's FFXI ME! v2")]
-[assembly: AssemblyCopyright("Copyright © Chris Baggett 2005-2014")]
+[assembly: AssemblyCopyright("Copyright © Chris Baggett 2005-2014. This fork © Shyko (Odin) / steaksauce 2025.")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]
 
@@ -30,6 +30,6 @@ using System.Resources;
 //      Build Number
 //      Revision
 //
-[assembly: AssemblyVersion("2.2014.1.9")]
-[assembly: AssemblyFileVersion("2.2014.1.9")]
+[assembly: AssemblyVersion("2.2026.1.0")]
+[assembly: AssemblyFileVersion("2.2026.1.0")]
 [assembly: NeutralResourcesLanguageAttribute("en")]
